@@ -1,29 +1,31 @@
 {
   "name": "tsc-todo",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "A CLI tool to convert TypeScript compiler output into a Markdown todo list",
   "main": "dist/index.js",
-  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "bin": {
     "tsc-todo": "dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "bun run build:clean && bun run build:bundle && bun run build:types",
     "build:clean": "rm -rf dist",
     "build:bundle": "bun build src/index.ts --outdir dist --format esm --target node --minify && bun build src/cli.ts --outdir dist --format esm --target node --minify",
     "build:types": "tsc --emitDeclarationOnly --outDir dist",
-    "dev": "bun run --watch src/index.ts",
+    "dev": "bun run --watch src/cli.ts",
     "test": "bun test",
     "test:watch": "bun test --watch",
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix",
     "format": "prettier --write src/**/*.ts",
-    "prepublishOnly": "bun run build"
+    "prepublishOnly": "bun run build",
+    "publish:dry": "npm publish --dry-run"
   },
   "keywords": [
     "typescript",
@@ -34,7 +36,7 @@
     "compiler",
     "errors"
   ],
-  "author": "",
+  "author": "ct-narnitz",
   "license": "MIT",
   "devDependencies": {
     "@types/bun": "latest",
@@ -52,10 +54,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/username/tsc-todo.git"
+    "url": "git+https://github.com/ct-narnitz/tsc-todo.git"
   },
   "bugs": {
-    "url": "https://github.com/username/tsc-todo/issues"
+    "url": "https://github.com/ct-narnitz/tsc-todo/issues"
   },
-  "homepage": "https://github.com/username/tsc-todo#readme"
+  "homepage": "https://github.com/ct-narnitz/tsc-todo#readme"
 }

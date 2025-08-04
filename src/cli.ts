@@ -7,18 +7,47 @@ import { getIsoDate } from './helpers/getIsoDate.js';
 import { readStdin } from './helpers/readStdin.js';
 
 /**
+ * Display help information
+ */
+function showHelp() {
+  console.log(`
+tsc-todo - Convert TypeScript compiler output into Markdown todo list
+
+Usage:
+  tsc --noEmit | npx tsc-todo              # Output to console
+  tsc --noEmit | npx tsc-todo --file       # Save to file
+  bunx tsc-todo --help                     # Show this help
+
+Options:
+  --file    Save output to a file named tsc-todo-YYYY-MM-DD.md
+  --help    Show this help message
+
+Examples:
+  tsc --noEmit | npx tsc-todo
+  tsc --noEmit 2>&1 | npx tsc-todo --file
+`);
+}
+
+/**
  * Main CLI function
  */
 async function main() {
   try {
     const args = process.argv.slice(2);
     const writeToFile = args.includes('--file');
+    const showHelpFlag = args.includes('--help') || args.includes('-h');
+
+    if (showHelpFlag) {
+      showHelp();
+      process.exit(0);
+    }
 
     // Read input from stdin
     const tscOutput = await readStdin();
 
     if (!tscOutput.trim()) {
       console.error('No input received from stdin');
+      console.error('Usage: tsc --noEmit | npx tsc-todo');
       process.exit(1);
     }
 
@@ -42,7 +71,5 @@ async function main() {
   }
 }
 
-// Only run if this file is executed directly
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main();
-}
+// Run the main function
+main();
