@@ -1,0 +1,53 @@
+{
+  "name": "tsc-todo",
+  "version": "0.1.0",
+  "description": "A TypeScript library built with Bun",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun run build:clean && bun run build:bundle && bun run build:types",
+    "build:clean": "rm -rf dist",
+    "build:bundle": "bun build src/index.ts --outdir dist --format esm --target node --minify",
+    "build:types": "tsc --emitDeclarationOnly --outDir dist",
+    "dev": "bun run --watch src/index.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "format": "prettier --write src/**/*.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "typescript",
+    "library",
+    "bun"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "typescript": ">=4.5.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username/tsc-todo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/tsc-todo/issues"
+  },
+  "homepage": "https://github.com/username/tsc-todo#readme"
+}
