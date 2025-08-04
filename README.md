@@ -65,6 +65,7 @@ bun run build
 ```
 
 This will:
+
 1. Clean the `dist` directory
 2. Bundle the code with Bun
 3. Generate TypeScript declaration files

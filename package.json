@@ -1,17 +1,21 @@
 {
   "name": "tsc-todo",
   "version": "0.1.0",
-  "description": "A TypeScript library built with Bun",
+  "type": "module",
+  "description": "A CLI tool to convert TypeScript compiler output into a Markdown todo list",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "bin": {
+    "tsc-todo": "dist/cli.js"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
     "build": "bun run build:clean && bun run build:bundle && bun run build:types",
     "build:clean": "rm -rf dist",
-    "build:bundle": "bun build src/index.ts --outdir dist --format esm --target node --minify",
+    "build:bundle": "bun build src/index.ts --outdir dist --format esm --target node --minify && bun build src/cli.ts --outdir dist --format esm --target node --minify",
     "build:types": "tsc --emitDeclarationOnly --outDir dist",
     "dev": "bun run --watch src/index.ts",
     "test": "bun test",
@@ -23,8 +27,12 @@
   },
   "keywords": [
     "typescript",
-    "library",
-    "bun"
+    "cli",
+    "todo",
+    "markdown",
+    "tsc",
+    "compiler",
+    "errors"
   ],
   "author": "",
   "license": "MIT",

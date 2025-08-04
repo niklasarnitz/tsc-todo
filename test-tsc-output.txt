@@ -1,0 +1,18 @@
+src/example.ts:15:7 - error TS2322: Type 'string' is not assignable to type 'number'.
+
+15     let x: number = "hello";
+           ~
+
+src/example.ts:20:12 - error TS2551: Property 'doesNotExist' does not exist on type '{ name: string; age: number; }'.
+
+20     console.log(person.doesNotExist);
+               ~~~~~~~~~~~~~~~
+
+src/another.ts:5:3 - error TS2304: Cannot find name 'undefinedVariable'.
+
+5   undefinedVariable.doSomething();
+    ~~~~~~~~~~~~~~~~~
+
+Found 3 errors in 2 files.
+
+Watching for file changes.
